@@ -1746,11 +1746,22 @@ details[open] .plus::after { transform: translate(-50%, -50%) rotate(0deg); }
 .review.is-open .review__more-open { display: none; }
 .review.is-open .review__more-close { display: inline; }
 .review__name {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   margin-top: 22px;
   padding-top: 16px;
   border-top: 1px solid var(--line);
   color: var(--ink);
   font-weight: 600;
+}
+.review__photo {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--sand);
 }
 @media (max-width: 1000px) {
   .reviews__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

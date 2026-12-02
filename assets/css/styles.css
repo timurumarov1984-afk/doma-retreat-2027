@@ -1690,3 +1690,71 @@ details[open] .plus::after { transform: translate(-50%, -50%) rotate(0deg); }
 .terms__body a { text-decoration: underline; text-underline-offset: 3px; }
 .terms__note { margin-top: 16px !important; padding: 16px 20px; border-radius: 14px; background: var(--linen, rgba(0,0,0,.04)); }
 .plan__more { margin-top: 18px !important; } .plan__more a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ==========================================================================
+   Reviews — participant testimonials with read-more
+   ========================================================================== */
+.reviews { background: var(--linen); }
+.reviews__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 22px);
+  align-items: start;
+}
+.review {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 2.4vw, 34px);
+  border-radius: var(--radius);
+  background: var(--cream);
+  box-shadow: 0 1px 0 rgba(var(--ink-rgb), 0.04), 0 18px 40px -28px rgba(var(--shade-rgb), 0.35);
+}
+.review__mark { width: 30px; height: 22px; margin-bottom: 18px; fill: var(--accent-soft); }
+.review__text { position: relative; color: var(--ink-soft); line-height: 1.65; }
+.review__text p + p { margin-top: 0.8em; }
+.review.is-clamped:not(.is-open) .review__text {
+  max-height: calc(1.65em * 8);
+  overflow: hidden;
+}
+.review.is-clamped:not(.is-open) .review__text::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3.3em;
+  background: linear-gradient(rgba(var(--cream-rgb), 0), var(--cream));
+}
+.review__more {
+  display: none;
+  align-self: flex-start;
+  margin-top: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.review__more:hover { color: var(--accent-dark); }
+.review.is-clamped .review__more { display: inline-block; }
+.review__more-close,
+.review.is-open .review__more-open { display: none; }
+.review.is-open .review__more-close { display: inline; }
+.review__name {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-weight: 600;
+}
+@media (max-width: 1000px) {
+  .reviews__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .reviews__grid { grid-template-columns: minmax(0, 1fr); }
+}

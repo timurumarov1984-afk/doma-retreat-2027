@@ -33,6 +33,7 @@
     altImages.forEach(function (img) {
       img.setAttribute('alt', lang === 'en' ? img.dataset.altEn : img.dataset.altRu);
     });
+    document.dispatchEvent(new Event('langchange'));
     try { localStorage.setItem('lang', lang); } catch (e) { /* private mode */ }
   }
 
@@ -250,4 +251,23 @@
       touchX = null;
     });
   }
+  /* ---------- Reviews: «Читать полностью» ---------- */
+  document.querySelectorAll('.review').forEach(function (card) {
+    var text = card.querySelector('.review__text');
+    var btn = card.querySelector('.review__more');
+    if (!text || !btn) return;
+    var check = function () {
+      if (card.classList.contains('is-open')) return;
+      card.classList.add('is-clamped');
+      if (text.scrollHeight <= text.clientHeight + 4) card.classList.remove('is-clamped');
+    };
+    check();
+    window.addEventListener('resize', check);
+    document.addEventListener('langchange', check);
+    btn.addEventListener('click', function () {
+      var open = card.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!open && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    });
+  });
 })();

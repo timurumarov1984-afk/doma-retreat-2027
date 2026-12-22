@@ -395,6 +395,11 @@
     var top = card.getBoundingClientRect().top + window.scrollY - 90;
     window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
   }
+  // Анкета открыта внутри masterpractice.space: сообщаем странице только то, что заявка ушла.
+  // Ответы и контакты не передаём, поэтому адрес получателя не ограничиваем.
+  function tellPage() {
+    try { if (window.parent !== window) window.parent.postMessage({ retreatApplication: 'sent' }, '*'); } catch (e) { /* ignore */ }
+  }
   var sending = false;
   function send() {
     if (sending) return;
@@ -408,6 +413,7 @@
       .then(function () {
         try { localStorage.removeItem(DRAFT_KEY); } catch (e) { /* ignore */ }
         showState('success');
+        tellPage();
       })
       .catch(function () { showState('error'); })
       .then(function () {
